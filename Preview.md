@@ -1,4 +1,3 @@
-# Preview
 
 The next release will be probably a bug fix release with some minor functional extensions:
 * CashDrawer method **waitForDrawerClose()** without parameters will be added to the **CashDrawerInterface**. It will be called whenever **waitForDrawerClose(beepTimeout, ...)** throws a **JposException** with error code 0 (this is the new default implementation). While the old method has to create the error beeps itself, the new method has only to wait until the drawer state changes. The CashDrawerService object performs the error beeps after beepTimeout in the meantime.
