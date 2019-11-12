@@ -1,5 +1,3 @@
-Welcome to the **JavaPOS-SPF** wiki!
-
 # How To Use The Framework
 
 There are some requirements that must be fulfilled to use this framework:
