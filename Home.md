@@ -1,4 +1,4 @@
-# Wiki Structure
+### Wiki Structure
 
 This wiki is structured in several pages. Most important is the **Overview** page that describes some general things about this framework.
 
