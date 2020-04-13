@@ -25,5 +25,13 @@ Some sample implementations, together with TCL scripts simulating a POS device, 
 To test service objects, you can use any POS application that supports the use of JavaPOS service objects conforming to the UPOS standard, version 1.14. In addition, you can use JavaPOS test tools, e.g.
 * JavaPOS POSTest (<a href="https://sourceforge.net/projects/postest/files/latest/download">https://sourceforge.net/projects/postest/files/latest/download</a>),
 * JavaPOS POSTest2 (<a href="https://sourceforge.net/projects/javapospostest2/files/latest/download">https://sourceforge.net/projects/javapospostest2/files/latest/download</a>).
+* JavaPOS POSTest2 (my fork, <a href="https://github.com/mjpcger/JavaPOS-POStest-2">https://github.com/mjpcger/JavaPOS-POStest-2</a>).
 
-Unfortunately, both POSTest tools do not support all device classes listed above. In addition, POSTest2 cannot be used to test LineDisplay devices and both devices have problems with shareable devices and - for some device classes - with asynchronous IO. 
+Unfortunately, both POSTest tools do not support all device classes listed above. In addition, the original POSTest2 cannot be used to test LineDisplay devices and both devices have problems with shareable devices and - for some device classes - with asynchronous IO.
+
+However, most of these problems have been solved in my fork of POSTest2, but there remain some restrictions, e.g.:
+
+* Several tests cannot be performed due to plausibility checks that disallow testing of correct error handling.
+* Correct event handling and cannot be tested while long-running synchronous operations are active. For example, the CashDrawer method WaitForDrawerClose blocks the complete GUI, inclusive event handling.
+
+To solve these problems I started to develop the test suite JavaPOS-SPF-Test with GUI, multi-threading and reduced plausibility checks. See <a href="https://github.com/mjpcger/JavaPOS-SPF-Test">https://github.com/mjpcger/JavaPOS-SPF-Test</a> for more details. Keep in mind: JavaPOS-SPF-Test is currently under development and can currently not be used to test POSPrinter and FiscalPrinter. All other devices supported by JavaPOS-SPF are supported by JavaPOS-SPF-Test as well.
