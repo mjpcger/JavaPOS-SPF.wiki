@@ -2,7 +2,7 @@
 
 There are some requirements that must be fulfilled to use this framework:
 * Java RE, version 1.6 or above as runtime environment,
-* JavaPOS, version 1.14, from <a href="http://monroecs.com/unifiedpos.htm">http://monroecs.com/unifiedpos.htm</a> as JavaPOS base,
+* JavaPOS, version 1.14, from <a href="https://github.com/JavaPOSWorkingGroup">https://github.com/JavaPOSWorkingGroup</a> as JavaPOS base,
 * Apache Log4j, version 1.2.7, from <a href="http://www.apache.org/dyn/closer.cgi/logging/log4j/1.2.17/log4j-1.2.17.zip">http://www.apache.org/dyn/closer.cgi/logging/log4j/1.2.17/log4j-1.2.17.zip</a> for logging,
 * jSSC, version 2.7.0, from <a href="https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip">https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip</a> for serial IO.
 
