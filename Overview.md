@@ -6,8 +6,55 @@ There are some requirements that must be fulfilled to use this framework:
 * Apache Log4j, version 1.2.7, from <a href="http://www.apache.org/dyn/closer.cgi/logging/log4j/1.2.17/log4j-1.2.17.zip">http://www.apache.org/dyn/closer.cgi/logging/log4j/1.2.17/log4j-1.2.17.zip</a> for logging,
 * jSSC, version 2.7.0, from <a href="https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip">https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip</a> for serial IO.
 
-To create a jar file from source, you can use tools like the java compiler and an archive generator like 7zip or an IDE, e.g. Eclipse or IntelliJ Idea.
+To create a jar file from source, you can use tools like the java compiler and an archive generator like 7zip, an IDE like Eclipse or IntelliJ Idea or a build tool.
 
+Even it was possible to retrieve a binary version of JavaPOS from <a href="http://monroecs.com/unifiedpos.htm">monroecs</a>, this download seems to be no longer available. Therefore, here are the steps to create the JavaPOS binaries from source:
+
+<ul>
+<li/>First retrieve the sources from <a href="https://github.com/JavaPOSWorkingGroup">Github</a>. You need contents of the repositories
+<a href="https://github.com/JavaPOSWorkingGroup/javapos-contracts">javapos-contracts</a>, 
+<a href="https://github.com/JavaPOSWorkingGroup/javapos-config-loader">javapos-config-loader</a> and
+<a href="https://github.com/JavaPOSWorkingGroup/javapos-controls">javapos-controls</a>.
+<li/>Create a folder with two sub-folders: <b>src</b> and <b>resources</b>.
+<li/>From all three repositories, extract the contents of <b>src/main/java</b> to the <b>src</b> folder.
+<li/>From <b>javapos-config-loader</b>, extract the contents of <b>src/doc</b> and of <b>src/main/resources</b> to the <b>resources</b> folder.
+<li/>Start IntelliJ Idea, create a project via <i>File -> New -> Project from existing sources...</i>:
+ <ul>
+ <li/>Select the folder which contains the <b>src</b> and <b>resources</b> folder you created and filled previously, press <b>OK</b>.
+ <li/>Select <i>Create from <u>e</u>xisting source</i>, press <b>Next</b>.
+ <li/>Press <b>Next</b> (let project name, location and format unchanged). Answer <b>Yes</b> to the question if you would like to overwrite
+ the project folder.
+ <li/>Press <b>Next</b> (let the src folder marked).
+ <li/>Press <b>Next</b> (you cannot add any library here).
+ <li/>Press <b>Next</b> (let the src folder marked).
+ <li/>Rename the module to <b>jpos114</b> (use a different module name if the JavaPOS version is not 1.14), press <b>Next</b>.
+ <li/>Select the JDK you like to use, press <b>Next</b>.
+ <li/>Press <b>Finish</b> (no frameworks detected).
+ </ul>
+ <li/>In the new project, adjust several settings via <i>File -> Project Structure...</i>:
+ <ul>
+ <li/>In the <i>Project</i> area, select the <i>Project language level</i>. I recommend level 6 to be compatible to most POS applications.
+ <li/>In the <i>Libraries</i> area, add a Java library. Select all jar files from the folder where you stored the <b>Xalan-j</b> binaries
+ previously and let it be added to your jpos module. Rename it to <i>xalan-xerces</i>, press <b>Apply</b>.
+ <li/>In the <i>Artifacts</i> area, add <i>JAR -> From modules with dependencies...</i>:
+  <ul>
+  <li/>Select <i>copy to the output directory and link via manifest</i>.
+  <li/>Let the manifest file directory unchanged and press <b>OK</b>.
+  </ul>
+ <li/>Now you can short the output directory, replace <i>out/...</i> for example by <i>jar</i>.
+ <li/>In the <i>&lt;output root&gt;</i> column:
+  <ul>
+  <li/>Select the .jar entry (e.g. <i>jpos114.jar</i>) and add (+) <i>Directory Content</i>. Select the
+  <b>resources</b> folder.
+  <li/>Select the xalan-j library, remove (-) it from the output directory. You can skip this step if it is not important to suppress copying of
+  the xalan-j jar files to the output directory.
+  </ul>
+ <li/>Press <b>OK</b> to finish project structure adjustments. 
+ </ul>
+ <li/>Create the jar file via <i>Build -> Build Artifacts... -> &lt;name of artifact&gt; -> Build</i>.
+ <li/>You can find the binaries in the artifact output directory. If you renamed it as described, it will be folder <b>jar</b>. 
+</ul>
+ 
 # Supported Device Classes
 
 The following device classes are supported by JavaPOS-SPF:
@@ -34,4 +81,4 @@ However, most of these problems have been solved in my fork of POSTest2, but the
 * Several tests cannot be performed due to plausibility checks that disallow testing of correct error handling.
 * Correct event handling and cannot be tested while long-running synchronous operations are active. For example, the CashDrawer method WaitForDrawerClose blocks the complete GUI, inclusive event handling.
 
-To solve these problems I started to develop the test suite JavaPOS-SPF-Test with GUI, multi-threading and reduced plausibility checks. See <a href="https://github.com/mjpcger/JavaPOS-SPF-Test">https://github.com/mjpcger/JavaPOS-SPF-Test</a> for more details. Keep in mind: JavaPOS-SPF-Test is currently under development and can currently not be used to test POSPrinter and FiscalPrinter. All other devices supported by JavaPOS-SPF are supported by JavaPOS-SPF-Test as well.
+To solve these problems, I started to develop the test suite JavaPOS-SPF-Test with GUI, multi-threading and reduced plausibility checks. See <a href="https://github.com/mjpcger/JavaPOS-SPF-Test">https://github.com/mjpcger/JavaPOS-SPF-Test</a> for more details. All devices supported by JavaPOS-SPF are supported by JavaPOS-SPF-Test as well.
