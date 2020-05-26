@@ -67,6 +67,10 @@ Some sample implementations, together with TCL scripts simulating a POS device, 
 
 <a href="http://sourceforge.net/projects/twapi/files/Tcl%20binaries/Tclkits%20with%20TWAPI/tclkit-cli-8_6_6-twapi-4_1_27-x64-max.exe/download">http://sourceforge.net/projects/twapi/files/Tcl%20binaries/Tclkits%20with%20TWAPI/tclkit-cli-8_6_6-twapi-4_1_27-x64-max.exe/download</a>
 
+# JavaDoc
+
+You can find the JavaDoc pages <a href="https://mjpcger.github.io/JavaPOS-SPF/JavaDoc/index.html">here</a>.
+
 # Testing Service Objects
 
 To test service objects, you can use any POS application that supports the use of JavaPOS service objects conforming to the UPOS standard, version 1.14. In addition, you can use JavaPOS test tools, e.g.
