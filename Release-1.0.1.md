@@ -1,0 +1,1 @@
+This is a bug fix release, the first release that includes a binary distribution.
