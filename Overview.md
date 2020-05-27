@@ -86,3 +86,12 @@ However, most of these problems have been solved in my fork of POSTest2, but the
 * Correct event handling and cannot be tested while long-running synchronous operations are active. For example, the CashDrawer method WaitForDrawerClose blocks the complete GUI, inclusive event handling.
 
 To solve these problems, I started to develop the test suite JavaPOS-SPF-Test with GUI, multi-threading and reduced plausibility checks. See <a href="https://github.com/mjpcger/JavaPOS-SPF-Test">https://github.com/mjpcger/JavaPOS-SPF-Test</a> for more details. All devices supported by JavaPOS-SPF are supported by JavaPOS-SPF-Test as well.
+
+# Further Comments
+
+Even if UPOS / JavaPOS is a great advantage compared with native, vendor specific solutions, there are some points I would like to have changed in the future:
+
+* FiscalPrinter: The constants <b>FPTR_AC_SEK</b>, <b>FPTR_CC_SWEDEN</b>, <b>FPTR_S_JOURNAL_SLIP</b>, <b>FPTR_S_RECEIPT_SLIP</b>, <b>FPTR_AT_DISCOUNT</b> and <b>FPTR_AT_SURCHARGE</b> have not been defined in JavaPOS, but are defined in UPOS specification. Should be resolved by JavaPOS control programmers.
+* FiscalPrinter: An important property is missing: <b>VatIDList</b> should be a property that contains a comma separated list of all valid VatIDs if <b>CapHasVatTable</b> is true. Otherwise, this property should be empty. In the meantime, it is difficult to find out which VatID values the fiscal printer supports. The UPOS committee should discuss this idea.
+* General: If decimal values shall be passed as strings, the format is not specified: Shall they be passed as strings with decimal point or decimal comma or with an implicit decimal, e.g. assuming there are always 2, 3 or 4 decimals, depending on what kind of value it is? Fore example, to pass a value of 1.23 EUR, shall I pass "1.23", "12300" (Currency representation) or "123" (minimum units)? Currently, every representation could be a valid vendor-specific representation. The UPOS committee should add a rule for this case (I would prefer strings with decimal point, as generated in case of OPOS services when converting OLE-type CURRENCY values to BSTR strings).
+* Scale: Constant <b>SCAL_SUE_WEIGHT_UNDERWEIGHT</b> is missing. Therefore, the corresponding status update event cannot be sent by the service. Should be resolved by JavaPOS control programmers.
