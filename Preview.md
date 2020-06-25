@@ -3,6 +3,7 @@ The next release will have better support for Linux:
 * The simulator scripts will be able to run under Linux if a Tcl/Tk interpreter with name _wish_ is available.
 * Support for native serial IO via JNA will be added for Linux and other operating systems that provide a compatible API.
 Only the OS calls _open_, _close_, _read_, _write_, _poll_ and _system_ must be supported with open modes o, 1, and 2 for read, write and update, poll with struct pollfd { int fd; short events; short revents; } array, all parameters int, byte array (read, write) or String (open, system). Setting serial parameters will be made via configurable command line parameters (optional property file _de.gmxhome.conrad.JNALinux.JnaLinuxSerial.properties_).
+* Support for device class BumpBar will be added. In combination with RemoteOrderDisplay, it should be possible to make JavaPOS services that support handheld devices with display and keyboard within a FM network controlled by a base station (e.g. systems from [Orderman®](http://www.orderman.com/)), implementing hydra devices for RemoteOrderDisplay and BumpBar. Therefore, this seems to be a good enhancement to extend the usability of JavaPOS-SPF for such devices.
 
 ### Default property values in _de.gmxhome.conrad.JNALinux.JnaLinuxSerial.properties_
 
