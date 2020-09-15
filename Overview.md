@@ -20,6 +20,10 @@ Some sample implementations, together with TCL scripts simulating a POS device, 
 
 <a href="http://sourceforge.net/projects/twapi/files/Tcl%20binaries/Tclkits%20with%20TWAPI/tclkit-cli-8_6_6-twapi-4_1_27-x64-max.exe/download">http://sourceforge.net/projects/twapi/files/Tcl%20binaries/Tclkits%20with%20TWAPI/tclkit-cli-8_6_6-twapi-4_1_27-x64-max.exe/download</a>
 
+The UDP sample implementations use the TCL UDP extension. You can download it here:
+
+<a href="https://sourceforge.net/projects/tcludp/">https://sourceforge.net/projects/tcludp/</a>
+
 # JavaDoc
 
 You can find the JavaDoc pages <a href="https://mjpcger.github.io/JavaPOS-SPF/JavaDoc/index.html">here</a>.
@@ -46,5 +50,7 @@ Even if UPOS / JavaPOS is a great advantage compared with native, vendor specifi
 
 * FiscalPrinter: The constants <b>FPTR_AC_SEK</b>, <b>FPTR_CC_SWEDEN</b>, <b>FPTR_S_JOURNAL_SLIP</b>, <b>FPTR_S_RECEIPT_SLIP</b>, <b>FPTR_AT_DISCOUNT</b> and <b>FPTR_AT_SURCHARGE</b> have not been defined in JavaPOS, but are defined in UPOS specification. Shall be resolved by JavaPOS control programmers in next release.
 * FiscalPrinter: An important property is missing: <b>VatIDList</b> should be a property that contains a comma separated list of all valid VatIDs if <b>CapHasVatTable</b> is true. Otherwise, this property should be empty. In the meantime, it is difficult to find out which VatID values the fiscal printer supports. The UPOS committee should discuss this idea.
-* General: If decimal values shall be passed as strings, the format is not specified: Shall they be passed as strings with decimal point or decimal comma or with an implicit decimal, e.g. assuming there are always 2, 3 or 4 decimals, depending on what kind of value it is? Fore example, to pass a value of 1.23 EUR, shall I pass "1.23", "12300" (Currency representation) or "123" (minimum units)? Currently, every representation could be a valid vendor-specific representation. The UPOS committee should add a rule for this case (I would prefer strings with decimal point, as generated in case of OPOS services when converting OLE-type CURRENCY values to BSTR strings).
+* General: If decimal values shall be passed as strings, the format is not specified: Shall they be passed as strings with decimal point or decimal comma or with an implicit decimal, e.g. assuming there are always 2, 3 or 4 decimals, depending on what kind of value it is? For example, to pass a value of 1.23 EUR, shall I pass "1.23", "12300" (Currency representation) or "123" (minimum units)? Currently, every representation could be a valid vendor-specific representation. The UPOS committee should add a rule for this case (I would prefer strings with decimal point, as generated in case of OPOS services when converting OLE-type CURRENCY values to BSTR strings).
 * Scale: Constant <b>SCAL_SUE_WEIGHT_UNDERWEIGHT</b> is missing. Therefore, the corresponding status update event cannot be sent by the service. Shall be resolved by JavaPOS control programmers in next release.
+* Gate: Property GateState is missing, instead a property GetState has been specified. Sounds similar, probably a spelling error.
+* Gate: Property CapRealTimeData has been specified in JavaPOS bus has not been defined in UPOS. Probably a copy-and-paste relict from a different device because the Gate device class does not know real time data.
