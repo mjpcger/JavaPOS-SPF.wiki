@@ -1,1 +1,1 @@
-Currently, nothing has been planned for the next release.
+For the next release, support for device class Belt will be added.
