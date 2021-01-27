@@ -1,1 +1,1 @@
-For the next release, support for device classes Belt, BillAcceptor, BillDispenser, CashChanger and CoinAcceptor  will be added.
+Currently nothing planned for version 1.1.3.
