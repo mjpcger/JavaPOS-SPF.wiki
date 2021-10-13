@@ -5,3 +5,5 @@ Since currently no jpos controls are available that support UPOS 1.15 (latest su
 Keep in mind: These forks contain only UPOS 1.15 implementations for the FiscalPrinter class, therefore, all implementations of devices that shall be implemented using JavaPOS-SPF except FiscalPrinter devices must use a version <= 1014999, only the FiscalPrinter device class may use a version >= 1015000 (but less than 1016000). Otherwise, these service implementations will not work with upcoming releases 1.15 or 1.16. Whenever used in any configuration with javapos versions 1.14 or less, these restrictions can be ignored.
 
 When javapos version 1.15 from the JavaPOSWorkingGroup will become available, JavaPOS-SPF will be updated to support UPOS 1.15 for all supported devices.
+
+In addition, support for UPOS constants that were missing in previous common controls for javapos version 1.14 has been added. Fixed javapos controls have release date 2021-10-07 (javapos 1.14.3).
