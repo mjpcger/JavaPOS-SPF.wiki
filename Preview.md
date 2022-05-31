@@ -1,6 +1,6 @@
 The next version will support UPOS 1.15. The version number of JavaPOS-SPF will be incremented to 2.0.
 
-Since currently no jpos controls are available that support UPOS 1.15 (latest supported version is 1.14), create the jar file as described for the javapos projects from JavaPOSWorkingGroup, but use my forks of javapos-controls and javapos-contracts (branch My1.15Adds) instead until version 1.15 will be released.
+Since currently no jpos controls are available that support UPOS 1.15 (latest supported version is 1.14), create the jar file as described for the javapos projects from JavaPOSWorkingGroup, but use my forks of javapos-controls (branch My1.15Adds) instead until version 1.15 will be released. Use of my fork of javapos-contracts (branch My1.15Adds) is no longer recommended because my changes have been merged into the official sources in the meantime.
 
 Since Log4j version 1.2.7 (and all other Log4j versions 1.x as well) is out of date and version 2 is not fully compatible to version 1, JavaPOS-SPF will change to <a href="https://github.com/mjpcger/Log4pos">Log4pos</a>, a nearly source code compatible logging framework based on _java.util.logging_, that implements a very brief but sufficient subset of Apache log4j. Using of org.apache.log4j.Level constants is therefore deprecated, but use of the constants OFF, FATAL, ERROR, WARN, INFO, DEBUG, TRACE and ALL remains supported (but of cause requires any log4j jar file in addition to the Log4jpos jar file.
 
