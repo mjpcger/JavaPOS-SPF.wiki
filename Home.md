@@ -13,3 +13,5 @@ Page **Release 1.1.0** consists of information about new features in release 1.1
 Page **Release 1.1.1** consists of information about new features and bug fixes in release 1.1.2.
 
 Page **Release 1.1.2** consists of information about new features and bug fixes in release 1.1.2.
+
+Page **Release 2.0.0** consists of information about new features and bug fixes in release 2.0.0.
