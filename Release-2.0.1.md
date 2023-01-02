@@ -1,3 +1,5 @@
+This is a replacement for version 2.0.0, which is basically buggy and has been replaced by this maintenance release.
+
 This version supports UPOS 1.15.
 
 Since Log4j version 1.2.7 (and all other Log4j versions 1.x as well) is out of date and version 2 is not fully compatible to version 1, JavaPOS-SPF has been changed to use _<a href="https://github.com/mjpcger/Log4pos">Log4pos</a>_ instead, a nearly source code compatible logging framework based on _java.util.logging_, that implements a very brief but sufficient subset of Apache log4j. Using of org.apache.log4j.Level constants is therefore deprecated, but use of the constants OFF, FATAL, ERROR, WARN, INFO, DEBUG, TRACE and ALL remains supported (but of cause requires any log4j jar file in addition to the Log4jpos jar file).
