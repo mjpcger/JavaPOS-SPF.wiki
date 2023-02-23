@@ -1,1 +1,3 @@
-Currently, no plans for the next release have been made.
+Support for device class **HardTotals** will be added in next release.
+
+A bug fix in method claim will be fixed as well. Currently, method claim does not wait up to the given number of milliseconds if the device has been claimed by another instance. Instead, it throws an error exception with error code E_CLAIMED. A timeout could only occur if the given time was too short to initialize the hardware, almost always for non-sharable devices which will normally be initialized during claim. However, waiting will be realized on base of the generic service, one side effect is that the claim method of the specific device implementation will be called with a timeout value, reduced by the number of milliseconds the generic service had to wait for a release.
