@@ -1,5 +1,5 @@
-Support for device class **HardTotals** will be added in next release.
+Support for device classes **HardTotals** and **SmartCardRW** will be added in next release.
 
 A bug fix in method claim will be fixed as well. Currently, method claim does not wait up to the given number of milliseconds if the device has been claimed by another instance. Instead, it throws an error exception with error code E_CLAIMED. A timeout could only occur if the given time was too short to initialize the hardware, almost always for non-sharable devices which will normally be initialized during claim. However, waiting will be realized on base of the generic service, one side effect is that the claim method of the specific device implementation will be called with a timeout value, reduced by the number of milliseconds the generic service had to wait for a release.
 
-Since JavaPOS 1.15 has been built using Java 8, the next version of JavaPOS-SPF will be built using language level 8 as well. However, I do not use features added in language level 7 or 8, so building from source should be possible using language level 6 as well, but there is no warrenty that this will be the case in future as well.
+Since JavaPOS 1.15 has been built using Java 8, the next version of JavaPOS-SPF will be built using language level 8 as well. However, I believe I do not use features added in language level 7 or 8, so building from source may be possible using language level 6 as well, but there is no guarantee that this will be the case in future as well.
