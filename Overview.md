@@ -10,9 +10,11 @@ To create a jar file from source, you can use tools like the java compiler and a
  
 # Supported Device Classes
 
-The following device classes are supported by JavaPOS-SPF 2.0.1:
+The following device classes are supported by JavaPOS-SPF 2.0.3:
 
-Belt, BillAcceptor, BillDispenser, BumpBar, CashChanger, CashDrawer, CAT, CoinAcceptor, CoinDispenser, ElectronicJournal, ElectronicValueRW, FiscalPrinter, Gate, ItemDispenser, Keylock, Lights, LineDisplay, MICR, MotionSensor, MSR, POSKeyboard, POSPrinter, RemoteOrderDisplay, Scale, Scanner, SignatureCapture and ToneIndicator.
+Belt, BillAcceptor, BillDispenser, Biometrics, BumpBar, CashChanger, CashDrawer, CAT, CheckScanner, CoinAcceptor, CoinDispenser, ElectronicJournal, ElectronicValueRW, FiscalPrinter, Gate, HardTotals, ImageScanner, ItemDispenser, Keylock, Lights, LineDisplay, MICR, MotionSensor, MSR, PINPad, POSKeyboard, POSPower, POSPrinter, RemoteOrderDisplay, RFIDScanner, Scale, Scanner, SignatureCapture, SmartCardRW and ToneIndicator.
+
+In other words: Currently, JavaPOS-SPF supports development for all device classes specified in UPOS 1.15 except PointCardRW.
 
 # Sample Service Objects
 
