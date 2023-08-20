@@ -19,3 +19,5 @@ Page **Release 2.0.1** consists of information about new features and bug fixes 
 Page **Release 2.0.2** consists of information about new features and bug fixes in release 2.0.2.
 
 Page **Release 2.0.3** consists of information about new features and bug fixes in release 2.0.3.
+
+Page **Release 3.0.0** consists of information about new features and bug fixes in release 3.0.0.
