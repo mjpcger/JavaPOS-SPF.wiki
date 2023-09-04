@@ -3,7 +3,7 @@
 There are some requirements that must be fulfilled to use this framework:
 * Java RE, version 1.7 or above as runtime environment,
 * JavaPOS, version 1.15, from [https://repo1.maven.org/maven2/org/javapos/javapos/1.15.1/javapos-1.15.1.jar](https://repo1.maven.org/maven2/org/javapos/javapos/1.15.1/javapos-1.15.1.jar) as JavaPOS base,
-* Log4Pos, version 1.0.1, from [https://github.com/mjpcger/Log4pos](https://github.com/mjpcger/Log4pos) for logging,
+* Log4Pos, version 1.0.2, from [https://github.com/mjpcger/Log4pos](https://github.com/mjpcger/Log4pos) for logging,
 * jSerialComm, version 2.6.2, from [https://fazecast.github.io/jSerialComm/](https://fazecast.github.io/jSerialComm/) for serial IO. Alternatively, JNA version 5.5.0 from [https://github.com/java-native-access/jna](https://github.com/java-native-access/jna) can be used in case of Windows OS, or jSSC version 2.7.0 from [https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip) if a Java version < 9 will be used.
 
 To create a jar file from source, you can use tools like the java compiler and an archive generator like 7zip, an IDE like Eclipse or IntelliJ Idea or a build tool.
