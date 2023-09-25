@@ -1,1 +1,1 @@
-Currently, nothing has been planned for the next release.
+The Jpos116Dummy module will be extended to support all device classes specified in UPOS 1.16 (OMG Document Number dtc/22-03-22). However, since no standard Const, Service116 and Control116 interfaces exist, the corresponding implementations might be objects to be changed when a final javapos 1.16 version will be delivered.
