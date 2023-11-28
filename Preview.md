@@ -6,4 +6,6 @@ Support for concurrent asynchronous output as specified for SoundPlayer and Grap
 
 Support for device class GraphicDisplay will be added. Might be of interest to vendors of handheld terminals in gastronomic environments.
 
+Support for device class DeviceMonitor will be added, too. Sample implementation will provide a service that can be used to control free storage on all system drives.
+
 Support for further new device classes might be added, too. 
