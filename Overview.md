@@ -1,8 +1,8 @@
 # How To Use The Framework
 
 There are some requirements that must be fulfilled to use this framework:
-* Java RE, version 1.7 or above as runtime environment,
-* JavaPOS, version 1.15, from [https://repo1.maven.org/maven2/org/javapos/javapos/1.15.1/javapos-1.15.1.jar](https://repo1.maven.org/maven2/org/javapos/javapos/1.15.1/javapos-1.15.1.jar) as JavaPOS base,
+* Java RE, version 1.7 or above as runtime environment (version 1.8 or above for JavaPOS-SPF version 3 or above),
+* JavaPOS, version 1.15, from [https://repo1.maven.org/maven2/org/javapos/javapos/1.15.1/javapos-1.15.1.jar](https://repo1.maven.org/maven2/org/javapos/javapos/1.15.1/javapos-1.15.1.jar) as JavaPOS base (version 1.16 for JavaPOS-SPF version 3 or above. As long as JavaPOS 1.16 is not available on maven, JavaPOS-SPF versions 3 and above will come with an additional jar file, Jpos116Dummy.jar, which can be used as workaround in combination JavaPOS version 1.15). 
 * Log4Pos, version 1.0.2, from [https://github.com/mjpcger/Log4pos](https://github.com/mjpcger/Log4pos) for logging,
 * jSerialComm, version 2.6.2, from [https://fazecast.github.io/jSerialComm/](https://fazecast.github.io/jSerialComm/) for serial IO. Alternatively, JNA version 5.5.0 from [https://github.com/java-native-access/jna](https://github.com/java-native-access/jna) can be used in case of Windows OS, or jSSC version 2.7.0 from [https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip) if a Java version < 9 will be used.
 
