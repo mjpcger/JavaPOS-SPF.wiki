@@ -1,4 +1,4 @@
-The Jpos116Dummy module will be extended to support all device classes specified in UPOS 1.16.1 (OMG Document Number dtc/22-03-22). However, since no standard Const, Service116 and Control116 interfaces exist, the corresponding implementations might be objects to be changed when a final javapos 1.16 version will be delivered.
+The Jpos116Dummy module will be extended to support all device classes specified in UPOS 1.16.1 (OMG Document Number dtc/22-03-22). However, since no standard Const, Service116 and Control116 interfaces exist, the corresponding implementations might be objects to be changed when a final javapos 1.16 version will be delivered. However, at least when jpos116 will become available via maven, Jpos116Dummy should not be used any longer. It will become deprecated and will be removed later.
 
 JavaPOS-SPF will be prepared to support the new device classes specified in UPOS 1.16: DeviceMonitor, GestureControl, GraphicDisplay, IndividualRecognition, SoundPlayer, SoundRecorder, SpeechSynthesis, VideoCapture and VoiceRecognition.
 
