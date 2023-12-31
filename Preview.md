@@ -8,4 +8,6 @@ Support for device class GraphicDisplay will be added. Might be of interest to v
 
 Support for device class DeviceMonitor will be added, too. Sample implementation will provide a service that can be used to control free storage on all system drives.
 
+Support for SoundPlayer, SoundRecorder and VideoCapture will be the next supported device classes. A sample using the [VLC Media Player](https://www.videolan.org/vlc/index.de.html) will be provided to perform some tests.
+
 Support for further new device classes might be added, too. 
