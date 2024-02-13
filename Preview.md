@@ -8,6 +8,6 @@ Support for device class GraphicDisplay will be added. Might be of interest to v
 
 Support for device class DeviceMonitor will be added, too. Sample implementation will provide a service that can be used to control free storage on all system drives.
 
-Support for SoundPlayer, SoundRecorder and VideoCapture will be the added. too. A sample using the [VLC Media Player](https://www.videolan.org/vlc/index.de.html) will be provided for testing.
+Support for SoundPlayer, SoundRecorder and VideoCapture will be the added. too. A sample using the [VLC Media Player](https://www.videolan.org/vlc/index.de.html) will be provided for testing. DirectIO commands for SoundRecorder and VideoCapture sample will be provided to set video and audio bitrates and to avoid conflicts when using the common audio device.
 
 Support for further new device classes might be added, too. 
