@@ -1,8 +1,10 @@
 # How To Use The Framework
 
 There are some requirements that must be fulfilled to use this framework:
-* Java RE, version 1.7 or above as runtime environment (version 1.8 or above for JavaPOS-SPF version 3 or above),
-* JavaPOS, version 1.15, from [https://repo1.maven.org/maven2/org/javapos/javapos/1.15.1/javapos-1.15.1.jar](https://repo1.maven.org/maven2/org/javapos/javapos/1.15.1/javapos-1.15.1.jar) as JavaPOS base (version 1.16 for JavaPOS-SPF version 3 or above. As long as JavaPOS 1.16 is not available on maven, JavaPOS-SPF versions 3 and above will come with an additional jar file, Jpos116Dummy.jar, which can be used as workaround in combination JavaPOS version 1.15). 
+* Java RE, version 1.8 or above as runtime environment (version 1.8 or above for JavaPOS-SPF version 3.0.0 or above),
+* JavaPOS Config Loader 3.2.0 Snapshot, from [https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-config-loader/3.2.0-SNAPSHOT/javapos-config-loader-3.2.0-20231218.144336-1.jar](https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-config-loader/3.2.0-SNAPSHOT/javapos-config-loader-3.2.0-20231218.144336-1.jar),
+* JavaPOS Contracts 1.16, from [https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-contracts/1.16.0-SNAPSHOT/javapos-contracts-1.16.0-20231207.220726-1.jar](https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-contracts/1.16.0-SNAPSHOT/javapos-contracts-1.16.0-20231207.220726-1.jar) and
+* JavaPOS Controls 1.16, from [https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-controls/1.16.0-SNAPSHOT/javapos-controls-1.16.0-20231207.231156-1.jar](https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-controls/1.16.0-SNAPSHOT/javapos-controls-1.16.0-20231207.231156-1.jar) as JavaPOS base (version 1.16 for JavaPOS-SPF version 3.0.0 or above). A combination of JavaPOS verfsion 1.15 and the Jpos116Dummy module can also be used as JavaPOS 1.16 replacement.
 * Log4Pos, version 1.0.2, from [https://github.com/mjpcger/Log4pos](https://github.com/mjpcger/Log4pos) for logging,
 * jSerialComm, version 2.6.2, from [https://fazecast.github.io/jSerialComm/](https://fazecast.github.io/jSerialComm/) for serial IO. Alternatively, JNA version 5.5.0 from [https://github.com/java-native-access/jna](https://github.com/java-native-access/jna) can be used in case of Windows OS, or jSSC version 2.7.0 from [https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip) if a Java version < 9 will be used.
 
@@ -10,13 +12,13 @@ To create a jar file from source, you can use tools like the java compiler and a
  
 # Supported Device Classes
 
-The following device classes are supported by JavaPOS-SPF 3.0.0:
+The following device classes are supported by JavaPOS-SPF 3.0.1:
 
-Belt, BillAcceptor, BillDispenser, Biometrics, BumpBar, CashChanger, CashDrawer, CAT, CheckScanner, CoinAcceptor, CoinDispenser, ElectronicJournal, ElectronicValueRW, FiscalPrinter, Gate, HardTotals, ImageScanner, ItemDispenser, Keylock, Lights, LineDisplay, MICR, MotionSensor, MSR, PINPad, PointCardRW, POSKeyboard, POSPower, POSPrinter, RemoteOrderDisplay, RFIDScanner, Scale, Scanner, SignatureCapture, SmartCardRW and ToneIndicator.
+Belt, BillAcceptor, BillDispenser, Biometrics, BumpBar, CashChanger, CashDrawer, CAT, CheckScanner, CoinAcceptor, CoinDispenser, DeviceMonitor, ElectronicJournal, ElectronicValueRW, FiscalPrinter, Gate, GraphicDisplay, HardTotals, ImageScanner, IndividualRecognition, ItemDispenser, Keylock, Lights, LineDisplay, MICR, MotionSensor, MSR, PINPad, PointCardRW, POSKeyboard, POSPower, POSPrinter, RemoteOrderDisplay, RFIDScanner, Scale, Scanner, SignatureCapture, SmartCardRW, SoundPlayer, ToneIndicator, VideoCapture and VoiceRecognition.
 
-In other words: Currently, JavaPOS-SPF supports development for all device classes specified in UPOS 1.15.
+In other words: Currently, JavaPOS-SPF supports development for all device classes specified in UPOS 1.15 and device classes DeviceMonitor, GraphicDisplay, IndividualRecognition, SoundPlayer, SoundRecorder, VideoCapture and VoiceRecognition from the UPOS 1.16 draft.
 
-Device classes Lights and POSPower will be supported inclusive the additions specified in UPOS 1.16.1 RCSD. 
+Device classes Lights and POSPower are supported incluing the additions specified in the UPOS 1.16 draft. 
 
 # Sample Service Objects
 
