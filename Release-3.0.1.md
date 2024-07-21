@@ -10,4 +10,4 @@ Sample implementation of DeviceMonitor provides a service that can be used to co
 
 A sample using the [VLC Media Player](https://www.videolan.org/vlc/index.de.html) has been provided for testing. DirectIO commands for SoundRecorder and VideoCapture sample have been provided to set video and audio bitrates and to avoid conflicts when using the common audio device.
 
-Sample dummy implementations to be used for testing specific device functionality have been provided for the other device classes new in this version. 
+Sample dummy implementations to be used for testing specific device functionality have been provided for the other new device classes in this version. 
