@@ -32,6 +32,8 @@ The sample implementation for the **POSPower** device class has been implemented
 
 All sample implementations which support serial communication (COM port, via RS232 or USB to serial) need one of the SerialIO jar files and the corresponding jar files for serial IO or Java Native Access (JNA) as well. The name of the corresponding class, **de.gmxhome.conrad.jSSC.JSSCSerial**, **de.gmxhome.conrad.jSerialComm.JSCSerial**, **de.gmxhome.conrad.JNAWindows.JnaSerial** or **de.gmxhome.conrad.JNALinux.JnaLinuxSerial**, must be specified in jpos.xml in a property named **SerialIOAdapterClass**.
 
+The sample implementations for device class **GraphicDisplay**, **SoundPlayer**, **SoundRecorder** and **VideoCapture** contained in **SampleVideoAudioDevice.jar** need the **VLC media player** to work as expected. You can download it from [https://www.videolan.org/vlc/index.de.html](https://www.videolan.org/vlc/index.de.html). 
+
 # JavaDoc
 
 You can find the JavaDoc pages [here](https://mjpcger.github.io/JavaPOS-SPF/JavaDoc/index.html).
