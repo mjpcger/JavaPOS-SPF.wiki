@@ -2,9 +2,7 @@
 
 There are some requirements that must be fulfilled to use this framework:
 * Java RE, version 1.8 or above as runtime environment (version 1.8 or above for JavaPOS-SPF version 3.0.0 or above),
-* JavaPOS Config Loader 4.0.0 Snapshot, from [https://oss.sonatype.org/service/local/repositories/snapshots/content/org/javapos/javapos-config-loader/4.0.0-SNAPSHOT/javapos-config-loader-4.0.0-20240705.104316-1.jar](https://oss.sonatype.org/service/local/repositories/snapshots/content/org/javapos/javapos-config-loader/4.0.0-SNAPSHOT/javapos-config-loader-4.0.0-20240705.104316-1.jar),
-* JavaPOS Contracts 1.16, from [https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-contracts/1.16.0-SNAPSHOT/javapos-contracts-1.16.0-20231207.220726-1.jar](https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-contracts/1.16.0-SNAPSHOT/javapos-contracts-1.16.0-20231207.220726-1.jar) and
-* JavaPOS Controls 1.16, from [https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-controls/1.16.0-SNAPSHOT/javapos-controls-1.16.0-20231207.231156-1.jar](https://oss.sonatype.org/content/repositories/snapshots/org/javapos/javapos-controls/1.16.0-SNAPSHOT/javapos-controls-1.16.0-20231207.231156-1.jar) as JavaPOS base (version 1.16 for JavaPOS-SPF version 3.0.0 or above). A combination of JavaPOS verfsion 1.15 and the Jpos116Dummy module can also be used as JavaPOS 1.16 replacement.
+* JavaPOS version 1.16 or above (alternatively, JavaPOS version 1.15.3 or above from Maven together with the Jpos116Dummy module can be used as long as JavaPOS 1.16 is not available),
 * Log4Pos, version 1.0.2, from [https://github.com/mjpcger/Log4pos](https://github.com/mjpcger/Log4pos) for logging,
 * jSerialComm, version 2.6.2, from [https://fazecast.github.io/jSerialComm/](https://fazecast.github.io/jSerialComm/) for serial IO. Alternatively, JNA version 5.5.0 from [https://github.com/java-native-access/jna](https://github.com/java-native-access/jna) can be used in case of Windows OS, or jSSC version 2.7.0 from [https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/java-simple-serial-connector/jSSC-2.7.0-Release.zip) if a Java version < 9 will be used.
 
@@ -22,7 +20,7 @@ Device classes Lights and POSPower are supported incluing the additions specifie
 
 # Sample Service Objects
 
-Some sample implementations, together with TCL scripts simulating a POS device, are available now. To use these device simulators, you can use any TCL interpreter version 8.5 or above. Since you need some Tcl extensions for some of the interpreters, the recommended source of a tcl interpreter for Windows is BawtTcl:
+Some sample implementations, together with TCL scripts simulating a POS device, are available now. To use these device simulators, you can use any TCL interpreter version 8.5. Since you need some Tcl extensions for some of the interpreters, the recommended source of a tcl interpreter for Windows is BawtTcl:
 
 [https://www.bawt.tcl3d.org/download.html](https://www.bawt.tcl3d.org/download.html) (look for Tcl-BI - Windows installer on this page).
 
@@ -56,10 +54,6 @@ To solve these problems, I started to develop the test suite JavaPOS-SPF-Test wi
 
 # Further Comments
 
-Even if UPOS / JavaPOS is a great advantage compared with native, vendor specific solutions, there are some points I would like to have changed in the future:
-
-* FiscalPrinter: Since it is difficult to find out which VatID values the fiscal printer supports, The UPOS committee should discuss the idea to provide a comma separated list of all valid VatIDs if **CapHasVatTable** is true via method **getData**, using a new constant, e.g. **FPTR_GD_VAT_ID_LIST**.
-* General: If decimal values shall be passed as strings, the format should be clearly specified: A value of 1.23 should always be represented by "1.23" (or "1.2300" if trailing zeroes will not be truncated), even if the internal representation of that value is a long containing 4 implicit digits: 12300. **Remark**: For the FiscalPrinter device class, wrapper classes are available which can be used if application and device service use different string representations of currency values.
-* General: Values of type currency shall always be stored as 64-bit integer values with implicit 4 decimals in JavaPOS. It should be made clear that this also applies if the values contained therein have fewer decimal places (e.g. **MediumSize** of an **ElectronicJournal** device or amount values of a **FiscalPrinter** device with an **AmountDecimalPlaces** value < 4): Due to the 4 implicit digits, a medium size of 12345678 byte shall be stored as 123456780000, and an amount of 1.23 should be stored as 12300, even if **AmountDecimalPlaces** is 2, 3 or 4.
-
-However, since the Object Management Group (OMG, the provider of the UPOS specification) is currently working on UPOS version 2 which shall have a completely different architecture, probably these wishes will never be realized.
+Even if UPOS / JavaPOS is a great advantage compared with native, vendor specific solutions, there are some points that remain unclear or that should be explained repeatedly:
+* currency values will be stored **always** in a 64-bit long variable **with 4 implicit digits**. Even if a device supports less decimals, the format for currency is always the same: a long with implicit 4 decimals.
+* currency values will sometimes be passed from or to the application as string values. In such a case, some service objects simply pass the value with decimal point, sometimes trailing zeroes will be truncated, sometimes inclusive decimal point. Some service objects pass always the contents of the 64-bit long value as string value, which never contains a decimal point. For example, a value of 23, stored as 230000 within the currency variable, can be passed as "23.00", "23.0000", "23.", "23" or "230000". Keep in mind, that the first four representations in this example describe exactly the same value, the last representation can also be interpreted as 230000, which is not 23. For FiscalPrinter, wrapper classes (**FiscalPrinterToDecimalWrapper** and **FiscalPrinterToIntegerWrapper**) are available which can be used if application and device service use different string representations of currency values. It should always be possible to find out which representation application and service expect.
